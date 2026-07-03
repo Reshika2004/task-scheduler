@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if task else 'New' }} Task{% endblock %}
+{% block content %}
+  <h2>{{ 'Edit Task' if task else 'New Task' }}</h2>
+  <form class="form" method="post">
+    <label>Title *
+      <input type="text" name="title" required value="{{ task.title if task else '' }}">
+    </label>
+    <label>Description
+      <textarea name="description" rows="3">{{ task.description if task else '' }}</textarea>
+    </label>
+    <label>Category
+      <input type="text" name="category" value="{{ task.category if task else 'general' }}">
+    </label>
+    <label>Priority
+      <select name="priority">
+        {% for p in priorities %}
+          <option value="{{ p }}" {{ 'selected' if task and task.priority == p }}>{{ p }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Due Date
+      <input type="date" name="due_date" value="{{ task.due_date.isoformat() if task and task.due_date else '' }}">
+    </label>
+    <button class="btn" type="submit">Save</button>
+    <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">Cancel</a>
+  </form>
+{% endblock %}
